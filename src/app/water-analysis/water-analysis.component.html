@@ -1,0 +1,76 @@
+<div class="container mt-4">
+
+    <h2 class="text-center mb-3">Water Analysis Results</h2>
+  
+    <div class="card p-3 mb-4">
+      <h5>Add New Water Test Result</h5>
+  
+      <div class="row g-3">
+        
+        <div class="col-md-4">
+          <label>Date:</label>
+          <input type="date" class="form-control"
+            [value]="date()"
+            (input)="date.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-8">
+          <label>Source Address:</label>
+          <input type="text" class="form-control"
+            [value]="sourceAddress()"
+            (input)="sourceAddress.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Water Status:</label>
+          <select class="form-control"
+            [value]="waterStatus()"
+            (change)="waterStatus.set($any($event.target).value)">
+            <option value="">Select</option>
+            <option>Potable</option>
+            <option>Not Potable</option>
+          </select>
+        </div>
+  
+        <div class="col-md-8">
+          <label>Remarks:</label>
+          <input type="text" class="form-control"
+            [value]="remarks()"
+            (input)="remarks.set($any($event.target).value)">
+        </div>
+  
+      </div>
+  
+      <button class="btn btn-primary mt-3" (click)="addResult()">Save Result</button>
+    </div>
+  
+    <h4>Recorded Water Analysis Results</h4>
+    <table class="table table-bordered table-striped mt-2">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Source</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let r of results">
+  
+          <td><input class="form-control" [value]="r.date" (input)="r.date = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.sourceAddress" (input)="r.sourceAddress = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.waterStatus" (input)="r.waterStatus = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.remarks" (input)="r.remarks = $any($event.target).value"></td>
+  
+          <td>
+            <button class="btn btn-success btn-sm me-1" (click)="updateResult(r.id, r)">Update</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteResult(r.id)">Delete</button>
+          </td>
+  
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

@@ -1,0 +1,109 @@
+<div class="container mt-4">
+
+    <h2 class="text-center mb-3">Rabies Bite Case Report</h2>
+  
+    <div class="card p-3 mb-4">
+      <h5>Add New Case</h5>
+  
+      <div class="row g-3">
+        
+        <div class="col-md-4">
+          <label>Date:</label>
+          <input type="date" class="form-control"
+            [value]="date()"
+            (input)="date.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Patient Name:</label>
+          <input type="text" class="form-control"
+            [value]="patientName()"
+            (input)="patientName.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Age:</label>
+          <input type="number" class="form-control"
+            [value]="age()"
+            (input)="age.set($any($event.target).valueAsNumber)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Gender:</label>
+          <select class="form-control"
+            [value]="gender()"
+            (change)="gender.set($any($event.target).value)">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+  
+        <div class="col-md-4">
+          <label>Animal Type:</label>
+          <input class="form-control"
+            [value]="animalType()"
+            (input)="animalType.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Rabies Status:</label>
+          <select class="form-control"
+            [value]="rabiesStatus()"
+            (change)="rabiesStatus.set($any($event.target).value)">
+            <option value="">Select</option>
+            <option>Positive</option>
+            <option>Negative</option>
+            <option>Unknown</option>
+          </select>
+        </div>
+  
+        <div class="col-md-12">
+          <label>Treatment Given:</label>
+          <input type="text" class="form-control"
+            [value]="treatmentGiven()"
+            (input)="treatmentGiven.set($any($event.target).value)">
+        </div>
+  
+      </div>
+  
+      <button class="btn btn-primary mt-3" (click)="addCase()">Save Case</button>
+    </div>
+  
+    <h4>Existing Cases</h4>
+    <table class="table table-bordered table-striped mt-2">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Patient</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Animal</th>
+          <th>Rabies Status</th>
+          <th>Treatment</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let c of cases">
+  
+          <td><input class="form-control" [value]="c.date" (input)="c.date = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="c.patientName" (input)="c.patientName = $any($event.target).value"></td>
+          <td><input class="form-control" type="number" [value]="c.age" (input)="c.age = $any($event.target).valueAsNumber"></td>
+          <td><input class="form-control" [value]="c.gender" (input)="c.gender = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="c.animalType" (input)="c.animalType = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="c.rabiesStatus" (input)="c.rabiesStatus = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="c.treatmentGiven" (input)="c.treatmentGiven = $any($event.target).value"></td>
+  
+          <td>
+            <button class="btn btn-success btn-sm me-1" (click)="updateCase(c.id, c)">Update</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteCase(c.id)">Delete</button>
+          </td>
+  
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

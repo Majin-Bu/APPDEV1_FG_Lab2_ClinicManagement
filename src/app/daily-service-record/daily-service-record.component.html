@@ -1,0 +1,103 @@
+<div class="container mt-4">
+
+    <h2 class="text-center mb-3">Daily Service Record</h2>
+  
+    <div class="card p-3 mb-4">
+      <h5>Add New Record</h5>
+  
+      <div class="row g-3">
+  
+        <div class="col-md-4">
+          <label>Date:</label>
+          <input type="date" class="form-control" 
+            [value]="date()" 
+            (input)="date.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Patient Name:</label>
+          <input type="text" class="form-control" 
+            [value]="patientName()" 
+            (input)="patientName.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Age:</label>
+          <input type="number" class="form-control" 
+            [value]="age()" 
+            (input)="age.set($any($event.target).valueAsNumber)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Gender:</label>
+          <select class="form-control" 
+            [value]="gender()" 
+            (change)="gender.set($any($event.target).value)">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+  
+        <div class="col-md-4">
+          <label>Sickness Diagnosed:</label>
+          <input type="text" class="form-control" 
+            [value]="sicknessDiagnosed()" 
+            (input)="sicknessDiagnosed.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-4">
+          <label>Treatment Provided:</label>
+          <input type="text" class="form-control" 
+            [value]="treatmentProvided()" 
+            (input)="treatmentProvided.set($any($event.target).value)">
+        </div>
+  
+        <div class="col-md-12">
+          <label>Attending Physician:</label>
+          <input type="text" class="form-control" 
+            [value]="attendingPhysician()" 
+            (input)="attendingPhysician.set($any($event.target).value)">
+        </div>
+  
+      </div>
+  
+      <button class="btn btn-primary mt-3" (click)="addRecord()">Save Record</button>
+    </div>
+  
+    <h4>Existing Records</h4>
+    <table class="table table-bordered table-striped mt-2">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Patient</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Sickness</th>
+          <th>Treatment</th>
+          <th>Physician</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let r of records">
+  
+          <td><input class="form-control" [value]="r.date" (input)="r.date = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.patientName" (input)="r.patientName = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.age" type="number" (input)="r.age = $any($event.target).valueAsNumber"></td>
+          <td><input class="form-control" [value]="r.gender" (input)="r.gender = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.sicknessDiagnosed" (input)="r.sicknessDiagnosed = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.treatmentProvided" (input)="r.treatmentProvided = $any($event.target).value"></td>
+          <td><input class="form-control" [value]="r.attendingPhysician" (input)="r.attendingPhysician = $any($event.target).value"></td>
+  
+          <td>
+            <button class="btn btn-success btn-sm me-1" (click)="updateRecord(r.id, r)">Update</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteRecord(r.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
